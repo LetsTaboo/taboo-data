@@ -1,5 +1,6 @@
 # App-bundled decks. Do not edit by hand: tools/regen_app_decks_md5.sh writes each path's lines.
 # game_data.json is the legacy (v2.0.0) alias of the English deck. topics7/ = apps that ship Geography.
+# topics8/ = apps that ship seasonal topics (iOS 2.16.0+).
 # root: from forbidden-ios origin/release/2.10.0 @ e17cb96 (Taboo/Resources/Data)
 490b757c3e0791b282126f6bfeaf47f8  game_data_ar.json
 9b94317a168e4ebae0714ee60fbd3955  game_data_de.json
@@ -31,3 +32,18 @@ c903f3eed1729ee9054d1a9c84484b83  topics7/game_data_pl.json
 75b028805015110e44e7e5a30c10872d  topics7/game_data_pt.json
 b5ac1e92421c907957edff4badf6cf46  topics7/game_data_tr.json
 30393721513e969a905df09ec9f5b060  topics7/game_data_vi.json
+# topics8: from forbidden-ios v2.16.0-90 @ aa85b3e (Taboo/Resources/Data)
+7e125e641e01340fd052dc9ff84fbd7f  topics8/game_data_ar.json
+54f8add822e0839c186fdb1dbf9a79ba  topics8/game_data_de.json
+d60b02f21964ed0b3fe744bdcf658433  topics8/game_data_en.json
+2f7b22617b31ce4f8d8e29c08c4e45d2  topics8/game_data_es.json
+979341a39cceb232e3aae249de7de864  topics8/game_data_fr.json
+6f5cbd1343e32df8ed6adabbda6aa547  topics8/game_data_hu.json
+5594d412817b2f7325632a7430da1a62  topics8/game_data_id.json
+5f1dc75a16af54b3c49919019a25404b  topics8/game_data_it.json
+57befee72990aa11538794a19a552d85  topics8/game_data_ko.json
+880058c0d72c62d5ba8c452f12e9aa05  topics8/game_data_nl.json
+4e08b718b998a9a9c7c8be731c35b701  topics8/game_data_pl.json
+09f871053b1c3f950b5274af41cdae63  topics8/game_data_pt.json
+2015f21ba64e54dd13821151c0379a41  topics8/game_data_tr.json
+f45aabb9390e85a2b6058c0ca1d6e1f4  topics8/game_data_vi.json

@@ -11,6 +11,9 @@ downloads game_data_<locale>.json for any locale whose advertised version is new
   4. the ROOT path is what apps up to 2.13.0 read (and Android before Geography): a root deck may only carry the
      six older topics. Apps that ship Geography read `topics7/` (contract topic_rotation.md section 8); rules 1-3
      hold there with its own version.json, and its decks may carry the seventh topic.
+  5. `topics7/` decks may only carry the seven (the six + geography): 2.14.0 and 2.15.0 read it and would show a
+     seasonal slug all year (contract section 8b). Apps that ship seasonal topics (iOS 2.16.0+) read `topics8/`;
+     rules 1-3 hold there with its own version.json, and its decks may carry seasonal topics.
 Exit 0 = all held, 1 = a violation. It prints what it checked, so a zero-file run cannot read as a pass.
 """
 import hashlib, json, pathlib, sys
@@ -25,7 +28,10 @@ for line in (root / "app_decks.md5").read_text().splitlines():
 # The six topics every app knows; the root path serves only these (contract topic_rotation.md section 8).
 OLD_TOPICS = {"cultural", "sports", "movies_tv", "food_drink", "science", "history"}
 # Each served path: its folder prefix. "" = the root (older apps), "topics7/" = the apps that ship Geography.
-PATHS = ["", "topics7/"]
+PATHS = ["", "topics7/", "topics8/"]
+# The topics a deck on each path may carry; None = no limit (topics8/ is the newest path).
+SEVEN = OLD_TOPICS | {"geography"}
+ALLOWED = {"": OLD_TOPICS, "topics7/": SEVEN, "topics8/": None}
 
 errors, checked = [], []
 served = sorted(p for p in root.rglob("*.json") if ".git" not in p.parts and ".github" not in p.parts)
@@ -50,19 +56,22 @@ def deck_version(name):
     except Exception as e:
         errors.append(f"{name}: unreadable ({e})"); return None
 
-# Rule 4: a root deck with a topic outside the six would reach older apps.
-root_topics_checked = 0
+# Rules 4 and 5: a deck with a topic its path's apps do not know would reach those apps.
+NEXT = {"": "topics7/ (or topics8/)", "topics7/": "topics8/"}
+topics_checked = 0
 for rel in checked:
-    if "/" in rel:
+    pre = rel.rsplit("/", 1)[0] + "/" if "/" in rel else ""
+    if ALLOWED[pre] is None:
         continue
     try:
         topics = {t.get("topic") for t in json.loads((root / rel).read_text()).get("data", [])}
     except Exception as e:
         errors.append(f"{rel}: unreadable ({e})"); continue
-    root_topics_checked += 1
-    extra = sorted(t for t in topics if t not in OLD_TOPICS)
+    topics_checked += 1
+    extra = sorted(t for t in topics if t not in ALLOWED[pre])
     if extra:
-        errors.append(f"{rel}: root deck carries {extra}: apps up to 2.13.0 read the root; such a deck goes in topics7/")
+        errors.append(f"{rel}: {pre.rstrip('/') or 'root'} deck carries {extra}, which the apps reading it do not know; "
+                      f"such a deck goes in {NEXT[pre]}")
 
 for pre in PATHS:
     vpath = root / f"{pre}version.json"
@@ -87,7 +96,7 @@ for pre in PATHS:
         errors.append(f"{pre}version.json top-level version {manifest.get('version')} != {en} {deck_version(en)}")
 
 print(f"deck-parity: {len(served)} json file(s) served, {len(checked)} verified against {len(listed)} app decks; "
-      f"{root_topics_checked} root deck(s) checked for the six topics")
+      f"{topics_checked} root/topics7 deck(s) checked for their path's topics")
 for c in checked:
     print(f"  ok   {c}")
 for e in errors:
