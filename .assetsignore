@@ -7,3 +7,7 @@
 !topics7/
 !topics7/version.json
 !topics7/game_data_*.json
+# The apps that ship seasonal topics (iOS 2.16.0+) read topics8/ (contract topic_rotation.md section 8b).
+!topics8/
+!topics8/version.json
+!topics8/game_data_*.json

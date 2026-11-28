@@ -33,6 +33,12 @@ checked by the same rules against the `topics7/` lines of `app_decks.md5`. Regen
 `tools/regen_app_decks_md5.sh <ios> <ref> topics7`; the root lines without the third argument (it refuses a deck
 with a seventh topic).
 
+**A third path, `topics8/` (contract section 8b).** iOS 2.16.0 and later read `topics8/`; its decks may carry a
+seasonal topic (`new_year`). 2.14.0 and 2.15.0 read `topics7/` and would show a seasonal topic all year, so the check
+fails on a `topics7/` deck with a topic outside the seven (the six + `geography`), and regen with `topics7` refuses
+one. Regenerate the topics8 lines with `tools/regen_app_decks_md5.sh <ios> <release tag> topics8`. A new served path
+also needs its lines in `.assetsignore` (the serve allow-list), or Cloudflare does not serve it.
+
 Do not edit it by hand. Android's bundled decks are kept byte-identical to iOS by the apps' own md5 parity
 test. `game_data.json` is the legacy (v2.0.0) alias of the English deck.
 
